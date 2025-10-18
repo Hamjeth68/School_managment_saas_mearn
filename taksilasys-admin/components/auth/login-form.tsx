@@ -1,41 +1,47 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Alert, AlertDescription } from "@/components/ui/alert"
-import { Icons } from "@/components/ui/icons"
-import { useBackendAuthContext as useAuth } from "@/lib/backend-auth-context"
-import { Building2, Lock, User, AlertCircle, Eye, EyeOff } from "lucide-react"
+import { useState } from "react";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Icons } from "@/components/ui/icons";
+import { useBackendAuthContext as useAuth } from "@/lib/backend-auth-context";
+import { Building2, Lock, User, AlertCircle, Eye, EyeOff } from "lucide-react";
 
 export function LoginForm() {
-  const [loginId, setLoginId] = useState("")
-  const [password, setPassword] = useState("")
-  const [showPassword, setShowPassword] = useState(false)
-  const [error, setError] = useState("")
-  const { login, loading } = useAuth()
+  const [loginId, setLoginId] = useState("");
+  const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState("");
+  const { login, loading } = useAuth();
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setError("")
+    e.preventDefault();
+    setError("");
 
     if (!loginId || !password) {
-      setError("Please enter both login ID and password")
-      return
+      setError("Please enter both login ID and password");
+      return;
     }
 
     if (password.length < 6) {
-      setError("Password must be at least 6 characters long")
-      return
+      setError("Password must be at least 6 characters long");
+      return;
     }
 
-    const success = await login({ loginId, password })
+    const success = await login({ loginId, password });
     if (!success) {
-      setError("Invalid login credentials. Please try again.")
+      setError("Invalid login credentials. Please try again.");
     }
-  }
+  };
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-900 dark:to-slate-800 p-4">
@@ -47,7 +53,9 @@ export function LoginForm() {
               <Building2 className="h-8 w-8 text-primary-foreground" />
             </div>
           </div>
-          <h1 className="text-2xl font-bold tracking-tight">TaksilaSys Admin</h1>
+          <h1 className="text-2xl font-bold tracking-tight">
+            TaksilaSys Admin
+          </h1>
           <p className="text-muted-foreground">SaaS Owner Portal</p>
         </div>
 
@@ -121,11 +129,7 @@ export function LoginForm() {
               )}
 
               {/* Submit Button */}
-              <Button 
-                type="submit" 
-                className="w-full" 
-                disabled={loading}
-              >
+              <Button type="submit" className="w-full" disabled={loading}>
                 {loading ? (
                   <>
                     <Icons.spinner className="mr-2 h-4 w-4 animate-spin" />
@@ -145,19 +149,8 @@ export function LoginForm() {
             <p>Secure multi-tenant school management platform</p>
             <p className="mt-1">© 2024 TaksilaSys. All rights reserved.</p>
           </div>
-
-          {/* Demo Credentials */}
-          <Card className="bg-muted/50 border-dashed">
-            <CardContent className="pt-4 pb-4">
-              <div className="text-xs text-muted-foreground space-y-1">
-                <p className="font-medium text-foreground mb-2">Demo Credentials:</p>
-                <p>Login ID: <code className="bg-muted px-1 rounded text-foreground">admin@saas</code></p>
-                <p>Password: <code className="bg-muted px-1 rounded text-foreground">admin123</code></p>
-              </div>
-            </CardContent>
-          </Card>
         </div>
       </div>
     </div>
-  )
+  );
 }
