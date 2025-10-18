@@ -190,14 +190,14 @@ export async function login(req: Request, res: Response) {
     // Set JWT as HTTP-only cookie
     res.cookie("session", token, {
       httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: process.env.NODE_ENV === "production" ? "strict" : "lax",
-      maxAge: 24 * 60 * 60 * 1000, // 24 hours
-      domain: process.env.NODE_ENV === "production" ? undefined : undefined // Allow cross-origin in dev
+      secure: false, // Set to false for local development
+      sameSite: "lax", // Changed to lax for better compatibility
+      maxAge: 24 * 60 * 60 * 1000 // 24 hours
     })
 
     res.json({
       message: "Login successful",
+      token, // Include token in response for frontend
       user: {
         id: user._id.toString(),
         loginId: user.loginId,

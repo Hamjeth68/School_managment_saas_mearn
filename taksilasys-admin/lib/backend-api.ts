@@ -209,11 +209,15 @@ class BackendApiClient {
     const controller = new AbortController()
     const timeoutId = setTimeout(() => controller.abort(), 30000) // 30s timeout
 
+    // Get token from localStorage if available
+    const token = typeof window !== 'undefined' ? localStorage.getItem('auth_token') : null
+    
     try {
       const response = await fetch(`${this.baseURL}${endpoint}`, {
         ...options,
         headers: {
           ...this.defaultHeaders,
+          ...(token ? { 'Authorization': `Bearer ${token}` } : {}),
           ...options.headers,
         },
         credentials: 'include', // Important for session cookies

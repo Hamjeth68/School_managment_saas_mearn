@@ -6,6 +6,7 @@ import { hashPassword, verifyPassword } from "../utils/password"
 import { realtimeService } from "../services/realtime.service.js"
 import dayjs from "dayjs"
 import { nanoid } from "nanoid"
+import { AuditLog } from "../models/AuditLog"
 
 // Middleware to ensure only SaaS owners can access these endpoints
 function requireSaasOwner(req: Request, res: Response, next: any) {
@@ -396,49 +397,51 @@ export async function getActivityLogs(req: Request, res: Response) {
   try {
     const page = parseInt(req.query.page as string) || 1
     const limit = parseInt(req.query.limit as string) || 50
+    const skip = (page - 1) * limit
     const tenantId = req.query.tenantId as string
     const severity = req.query.severity as string
     
-    // This is a mock implementation - you'd have a proper audit log system
-    const mockLogs = []
-    const severities = ['info', 'warning', 'error', 'success']
-    const actions = [
-      'School Admin Created',
-      'Subscription Updated', 
-      'School Suspended',
-      'Teacher Account Created',
-      'Student Enrolled',
-      'Payment Processed',
-      'Login Attempt',
-      'Password Reset',
-      'Settings Updated'
-    ]
+    // Build filter based on query parameters
+    const filter: any = {}
+    if (tenantId) filter.tenantId = tenantId
+    if (severity) filter.severity = severity
     
-    for (let i = 0; i < limit; i++) {
-      const randomSchool = await School.findOne().skip(Math.floor(Math.random() * await School.countDocuments())).exec()
-      
-      mockLogs.push({
-        id: `log_${Date.now()}_${i}`,
-        title: actions[Math.floor(Math.random() * actions.length)],
-        description: `Activity performed on ${randomSchool?.name || 'Unknown School'}`,
-        type: 'system',
-        severity: severities[Math.floor(Math.random() * severities.length)],
-        timestamp: new Date(Date.now() - Math.random() * 30 * 24 * 60 * 60 * 1000).toISOString(),
-        tenantId: randomSchool?.tenantId || 'unknown',
-        metadata: {
-          schoolId: randomSchool?._id.toString(),
-          userAgent: 'SaaS Dashboard'
-        }
-      })
-    }
+    // Get logs from AuditLog model
+    const [logs, total] = await Promise.all([
+      AuditLog.find(filter)
+        .sort({ performedAt: -1 })
+        .skip(skip)
+        .limit(limit)
+        .lean(),
+      AuditLog.countDocuments(filter)
+    ])
+    
+    // Format logs to match expected frontend format
+    const formattedLogs = logs.map(log => ({
+      id: log._id.toString(),
+      title: log.action,
+      description: `${log.action} on ${log.entityType} ${log.entityId}`,
+      type: log.entityType,
+      severity: log.changes?.severity || 'info',
+      timestamp: log.performedAt.toISOString(),
+      tenantId: log.tenantId,
+      userId: log.performedBy,
+      metadata: {
+        ipAddress: log.ipAddress,
+        userAgent: log.userAgent,
+        changes: log.changes
+      }
+    }))
     
     res.json({
-      logs: mockLogs,
+      logs: formattedLogs,
       pagination: {
         page,
         limit,
-        total: 1000, // Mock total
-        totalPages: Math.ceil(1000 / limit)
+        total,
+        totalPages: Math.ceil(total / limit),
+        hasNext: page < Math.ceil(total / limit),
+        hasPrev: page > 1
       }
     })
     

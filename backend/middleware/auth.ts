@@ -24,13 +24,20 @@ export function authOptional(req: Request, _res: Response, next: NextFunction) {
 }
 
 export function requireAuth(req: Request, res: Response, next: NextFunction) {
-  const token = (req as any).cookies?.session
+  // Check for token in cookies or Authorization header
+  const token = (req as any).cookies?.session || 
+                (req.headers.authorization && req.headers.authorization.startsWith('Bearer ') 
+                  ? req.headers.authorization.split(' ')[1] 
+                  : null)
+                  
   if (!token) return res.status(401).json({ error: "Unauthenticated" })
+  
   try {
     const payload = jwt.verify(token, ENV.JWT_SECRET) as SessionUser
     ;(req as any).user = payload
     return next()
-  } catch {
+  } catch (error) {
+    console.error("Auth error:", error)
     return res.status(401).json({ error: "Unauthenticated" })
   }
 }

@@ -48,6 +48,12 @@ export const useAuth = () => {
       if (response.success && response.data?.user) {
         setUser(response.data.user)
         setAuthenticated(response.data.user.role === 'saas_owner')
+        
+        // Store token in localStorage
+        if (response.data.token) {
+          localStorage.setItem('auth_token', response.data.token)
+        }
+        
         return { success: true }
       } else {
         return { success: false, error: handleApiError(response) }
@@ -66,6 +72,8 @@ export const useAuth = () => {
     } catch (error) {
       console.error('Logout error:', error)
     } finally {
+      // Clear token from localStorage
+      localStorage.removeItem('auth_token')
       setUser(null)
       setAuthenticated(false)
     }

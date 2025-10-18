@@ -123,6 +123,7 @@ export async function login(req: Request, res: Response) {
       email: loginId,
       tenantId,
     },
+    token: token, // Include token in response
   })
 }
 

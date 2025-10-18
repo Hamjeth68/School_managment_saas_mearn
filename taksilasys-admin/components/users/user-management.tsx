@@ -73,7 +73,7 @@ import {
   Download
 } from "lucide-react"
 import { apiClient, handleApiError } from "@/lib/api-client"
-import { useAuth } from "@/lib/auth-context"
+import { useAuth } from '@/lib/backend-auth-context'
 import { toast } from "sonner"
 import { format } from "date-fns"
 
@@ -196,7 +196,7 @@ const mapBackendRoleToFrontend = (backendRole: string): 'admin' | 'teacher' | 's
 }
 
 export function UserManagement() {
-  const { isAuthenticated, isLoading: authLoading } = useAuth()
+  const { authenticated: isAuthenticated, loading: authLoading } = useAuth()
   const [users, setUsers] = useState<User[]>([])
   const [filteredUsers, setFilteredUsers] = useState<User[]>([])
   const [tenants, setTenants] = useState<any[]>([])
