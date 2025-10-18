@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 48 67% 96%;
+    --foreground: 0 0% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 12%;
+    --primary: 245 45% 25%;
+    --primary-foreground: 48 67% 96%;
+    --secondary: 35 35% 80%;
+    --secondary-foreground: 0 0% 12%;
+    --muted: 35 35% 80%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 35 35% 80%;
+    --accent-foreground: 0 0% 12%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 48 67% 96%;
+    --border: 35 35% 80%;
+    --input: 35 35% 80%;
+    --ring: 207 91% 35%;
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    --background: 0 0% 12%;
+    --foreground: 48 67% 96%;
+    --card: 0 0% 12%;
+    --card-foreground: 48 67% 96%;
+    --popover: 0 0% 12%;
+    --popover-foreground: 48 67% 96%;
+    --primary: 48 67% 96%;
+    --primary-foreground: 245 45% 25%;
+    --secondary: 0 0% 20%;
+    --secondary-foreground: 48 67% 96%;
+    --muted: 0 0% 20%;
+    --muted-foreground: 0 0% 65%;
+    --accent: 0 0% 20%;
+    --accent-foreground: 48 67% 96%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 48 67% 96%;
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 207 91% 35%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .ashoka-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C79A2B' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-royal-indigo-600 to-ashoka-blue-600 bg-clip-text text-transparent;
+  }
+
+  .glass-effect {
+    @apply bg-white/80 backdrop-blur-md border border-white/20;
+  }
+}
