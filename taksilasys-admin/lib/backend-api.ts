@@ -508,16 +508,28 @@ class BackendApiClient {
     })
   }
 
-  async updateUser(userId: string, data: any): Promise<ApiResponse<any>> {
-    return this.request(`/api/user-management/${userId}`, {
+  async updateUser(userId: string, role: string, data: any): Promise<ApiResponse<any>> {
+    return this.request(`/api/user-management/${userId}?role=${role}`, {
       method: 'PUT',
       body: JSON.stringify(data)
     })
   }
 
-  async deleteUser(userId: string): Promise<ApiResponse<{ message: string }>> {
-    return this.request(`/api/user-management/${userId}`, {
-      method: 'DELETE'
+  async deleteUser(userId: string, role: string, permanent = false): Promise<ApiResponse<{ message: string }>> {
+    return this.request(`/api/user-management/${userId}?role=${role}`, {
+      method: 'DELETE',
+      body: JSON.stringify({ permanent })
+    })
+  }
+  
+  async bulkUpdateUsers(userIds: Array<{ id: string; role: string }>, operation: 'activate' | 'deactivate' | 'delete', data?: any): Promise<ApiResponse<{ message: string }>> {
+    return this.request('/api/user-management/bulk', {
+      method: 'POST',
+      body: JSON.stringify({
+        userIds,
+        operation,
+        data
+      })
     })
   }
 
