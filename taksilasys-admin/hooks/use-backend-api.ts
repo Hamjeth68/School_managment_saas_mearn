@@ -28,6 +28,11 @@ export const useAuth = () => {
       if (response.success && response.data?.user) {
         setUser(response.data.user)
         setAuthenticated(response.data.user.role === 'saas_owner')
+        
+        // Store token in localStorage if it's in the response
+        if (response.data.token) {
+          localStorage.setItem('auth_token', response.data.token)
+        }
       } else {
         setUser(null)
         setAuthenticated(false)

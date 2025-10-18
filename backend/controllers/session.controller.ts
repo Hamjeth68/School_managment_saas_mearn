@@ -134,6 +134,7 @@ export async function me(req: Request, res: Response) {
     const payload = jwt.verify(token, ENV.JWT_SECRET) as any
     return res.json({
       user: { id: payload.sub, role: payload.role, email: payload.loginId, tenantId: payload.tenantId },
+      token: token, // Include token in response
     })
   } catch {
     return res.status(401).json({ error: "Unauthenticated" })
