@@ -244,7 +244,7 @@ export default function AnalyticsPage() {
                     <CartesianGrid strokeDasharray="3 3" />
                     <XAxis dataKey="month" />
                     <YAxis />
-                    <Tooltip formatter={(value: number) => [`$${value.toLocaleString()}`, "Revenue"]} />
+                    <Tooltip formatter={(value: number) => [`₹${value.toLocaleString()}`, "Revenue"]} />
                     <Area type="monotone" dataKey="revenue" stroke="#8884d8" fill="#8884d8" fillOpacity={0.3} />
                   </AreaChart>
                 </ResponsiveContainer>
@@ -272,7 +272,7 @@ export default function AnalyticsPage() {
                         <Cell key={`cell-${index}`} fill={entry.color} />
                       ))}
                     </Pie>
-                    <Tooltip formatter={(value: number) => [`$${value.toLocaleString()}`, "Revenue"]} />
+                    <Tooltip formatter={(value: number) => [`₹${value.toLocaleString()}`, "Revenue"]} />
                   </PieChart>
                 </ResponsiveContainer>
               </CardContent>
@@ -334,9 +334,9 @@ export default function AnalyticsPage() {
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <div className="text-2xl font-bold">${plan.revenue.toLocaleString()}</div>
-                  <p className="text-sm text-muted-foreground">
-                    ${(plan.revenue / plan.value).toFixed(0)} per school
+                  <div className="text-2xl font-bold">₹{plan.revenue.toLocaleString()}</div>
+                <p className="text-xs text-muted-foreground">
+                  ₹{(plan.revenue / plan.value).toFixed(0)} per school
                   </p>
                 </CardContent>
               </Card>
@@ -383,7 +383,7 @@ export default function AnalyticsPage() {
                       </p>
                     </div>
                     <div className="text-right">
-                      <div className="font-bold">${region.revenue.toLocaleString()}</div>
+                      <div className="font-bold">₹{region.revenue.toLocaleString()}</div>
                       <div className="text-sm text-muted-foreground">
                         {((region.revenue / 100000) * 100).toFixed(1)}% of total
                       </div>

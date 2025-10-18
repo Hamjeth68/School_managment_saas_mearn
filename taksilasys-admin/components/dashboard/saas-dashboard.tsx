@@ -233,10 +233,10 @@ export function SaasDashboard() {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Monthly Recurring Revenue</CardTitle>
-            <DollarSign className="h-4 w-4 text-muted-foreground" />
+            <span className="h-4 w-4 text-muted-foreground">₹</span>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">${(kpis?.mrr || 0).toLocaleString()}</div>
+            <div className="text-2xl font-bold">₹{(kpis?.mrr || 0).toLocaleString()}</div>
             <div className="flex items-center text-xs text-green-600">
               <TrendingUp className="h-4 w-4 mr-1" />
               +{(kpis?.monthlyGrowthRate || 0).toFixed(1)}% from last month
@@ -276,7 +276,7 @@ export function SaasDashboard() {
             <TrendingUp className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">${(kpis?.arpu || 0).toFixed(0)}</div>
+            <div className="text-2xl font-bold">₹{(kpis?.arpu || 0).toFixed(0)}</div>
             <div className="flex items-center text-xs text-red-600">
               <TrendingDown className="h-4 w-4 mr-1" />
               Churn: {(kpis?.churnRate || 0).toFixed(1)}%
@@ -308,7 +308,7 @@ export function SaasDashboard() {
                     <CartesianGrid strokeDasharray="3 3" />
                     <XAxis dataKey="month" />
                     <YAxis />
-                    <Tooltip formatter={(value: number) => [`$${value.toLocaleString()}`, "Revenue"]} />
+                    <Tooltip formatter={(value: number) => [`₹${value.toLocaleString()}`, "Revenue"]} />
                     <Area type="monotone" dataKey="revenue" stroke="#8884d8" fill="#8884d8" fillOpacity={0.3} />
                   </AreaChart>
                 </ResponsiveContainer>
@@ -389,7 +389,7 @@ export function SaasDashboard() {
                     <CartesianGrid strokeDasharray="3 3" />
                     <XAxis dataKey="month" />
                     <YAxis />
-                    <Tooltip formatter={(value: number) => [`$${value.toLocaleString()}`, '']} />
+                    <Tooltip formatter={(value: number) => [`₹${value.toLocaleString()}`, '']} />
                     <Legend />
                     <Line type="monotone" dataKey="revenue" stroke="#8884d8" name="Revenue" />
                     <Line type="monotone" dataKey="newRevenue" stroke="#82ca9d" name="New Revenue" />
@@ -405,7 +405,7 @@ export function SaasDashboard() {
                   <CardTitle>Annual Recurring Revenue</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <div className="text-3xl font-bold">${(kpis?.arr || 0).toLocaleString()}</div>
+                  <div className="text-3xl font-bold">₹{(kpis?.arr || 0).toLocaleString()}</div>
                   <p className="text-sm text-muted-foreground mt-2">
                     Projected yearly revenue from current subscriptions
                   </p>

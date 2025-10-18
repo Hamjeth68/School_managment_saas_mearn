@@ -166,7 +166,7 @@ export const safeCurrency = (
   amount: any, 
   currency = 'USD', 
   locale = 'en-US',
-  fallback = '$0'
+  fallback = '₹0'
 ): string => {
   const num = safeNumber(amount, 0)
   try {
