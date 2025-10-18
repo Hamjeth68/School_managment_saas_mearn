@@ -310,10 +310,10 @@ export function AddSchoolDialog({ open, onOpenChange }: AddSchoolDialogProps) {
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
-                          <SelectItem value="basic">Basic - ₹99/month</SelectItem>
-                <SelectItem value="standard">Standard - ₹199/month</SelectItem>
-                <SelectItem value="premium">Premium - ₹399/month</SelectItem>
-                <SelectItem value="enterprise">Enterprise - ₹599/month</SelectItem>
+                          <SelectItem value="basic">Basic - $99/month</SelectItem>
+                          <SelectItem value="standard">Standard - $199/month</SelectItem>
+                          <SelectItem value="premium">Premium - $399/month</SelectItem>
+                          <SelectItem value="enterprise">Enterprise - $599/month</SelectItem>
                         </SelectContent>
                       </Select>
                       <FormMessage />
