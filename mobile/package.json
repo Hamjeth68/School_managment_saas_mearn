@@ -25,11 +25,11 @@
     "react-native-screens": "latest"
   },
   "devDependencies": {
-    "@types/jest": "latest",
+    "@types/jest": "^29.5.12",
     "@types/react": "latest",
     "eslint": "latest",
     "eslint-config-expo": "latest",
-    "jest": "latest",
+    "jest": "^29.7.0",
     "jest-expo": "latest",
     "typescript": "latest"
   }

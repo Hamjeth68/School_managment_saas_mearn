@@ -20,6 +20,7 @@ School_Management_SaaS/
 ├── 📁 website/                 # Marketing & Public Site  
 ├── 📁 taksilasys-admin/        # SaaS Owner Dashboard
 ├── 📁 schoolmanagementsystem/  # School Management App
+├── 📁 mobile/                  # React Native mobile app (Expo)
 ├── 📄 SAAS-FEATURES.md        # Feature Documentation
 └── 📄 bulk-schools-template.csv # Bulk Operations Template
 ```
@@ -272,6 +273,23 @@ Brand Colors:
 
 ---
 
+### 5. 📱 **Mobile App** - React Native (Expo)
+**Location**: `./mobile/`  
+**Role**: Native companion app for school users
+
+#### **Technology Stack**
+- **Framework**: Expo + React Native
+- **Navigation**: React Navigation (native stack)
+- **Auth**: JWT via `/api/auth/login` + SecureStore
+- **API**: REST endpoints via shared backend
+
+#### **Initial Capabilities**
+- ✅ Secure login (loginId, password, tenantId)
+- ✅ Token persistence with SecureStore
+- ✅ Authenticated home with `/health` check
+
+---
+
 ## 🚀 **Getting Started**
 
 ### **Prerequisites**
@@ -295,7 +313,7 @@ cp .env.example .env
 
 # Start backend server
 npm run dev
-# Backend runs on http://localhost:3001
+# Backend runs on http://localhost:5000
 ```
 
 #### 2. **Website Setup**
@@ -320,6 +338,16 @@ cd schoolmanagementsystem
 npm install
 npm run dev
 # School app runs on http://localhost:3003
+```
+
+#### 5. **Mobile App Setup**
+```bash
+cd mobile
+npm install
+cp .env.example .env
+# Set EXPO_PUBLIC_API_URL=http://localhost:5000
+npm run ios
+# For Android emulators use EXPO_PUBLIC_API_URL=http://10.0.2.2:5000
 ```
 
 ### **Environment Variables**
